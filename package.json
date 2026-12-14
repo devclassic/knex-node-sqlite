@@ -1,6 +1,6 @@
 {
   "name": "knex-node-sqlite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "keywords": [
     "knex",
     "knexjs",
@@ -12,9 +12,16 @@
   ],
   "description": "Knex dialect backed by Node.js built-in node:sqlite — zero native dependencies.",
   "main": "index.js",
-  "exports": "./index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
   "files": [
-    "index.js"
+    "index.js",
+    "index.d.ts"
   ],
   "engines": {
     "node": ">=22.5.0"
