@@ -20,11 +20,21 @@
     "node": ">=22.5.0"
   },
   "license": "MIT",
+  "author": "dev2048",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devclassic/knex-node-sqlite.git"
+  },
+  "homepage": "https://github.com/devclassic/knex-node-sqlite#readme",
+  "bugs": {
+    "url": "https://github.com/devclassic/knex-node-sqlite/issues"
+  },
   "type": "module",
   "scripts": {
     "start": "node example.js",
     "format": "prettier -w .",
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "node --test"
   },
   "peerDependencies": {
     "knex": ">=3.0.0"
