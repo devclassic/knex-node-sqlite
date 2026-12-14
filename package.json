@@ -1,0 +1,16 @@
+{
+  "name": "test",
+  "version": "0.1.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "dev:bun": "bun src/index.js",
+    "dev:deno": "deno -A src/index.js",
+    "build:bun": "bun build --minify --compile --outfile=dist/bun-test -e sqlite3 -e mariadb -e pg -e better-sqlite3 -e mysql -e mysql2 -e oracledb -e tedious src/index.js",
+    "build:deno": "deno compile -A --engine=quickjs --node-modules-dir=none --exclude-unused-npm -o=dist/deno-test src/index.js"
+  },
+  "devDependencies": {
+    "knex": "^3.3.0"
+  }
+}
