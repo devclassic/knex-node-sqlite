@@ -1,14 +1,32 @@
 {
-  "name": "test",
+  "name": "knex-node-sqlite",
   "version": "0.1.0",
-  "description": "",
+  "keywords": [
+    "knex",
+    "knexjs",
+    "sqlite",
+    "sqlite3",
+    "node:sqlite",
+    "dialect",
+    "database"
+  ],
+  "description": "Knex dialect backed by Node.js built-in node:sqlite — zero native dependencies.",
+  "main": "index.js",
+  "exports": "./index.js",
+  "files": [
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "node src/index.js",
-    "dev:bun": "bun src/index.js",
-    "dev:deno": "deno -A src/index.js",
-    "build:bun": "bun build --minify --compile --outfile=dist/bun-test -e sqlite3 -e mariadb -e pg -e better-sqlite3 -e mysql -e mysql2 -e oracledb -e tedious src/index.js",
-    "build:deno": "deno compile -A --engine=quickjs --node-modules-dir=none --exclude-unused-npm -o=dist/deno-test src/index.js"
+    "start": "node example.js",
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "knex": ">=3.0.0"
   },
   "devDependencies": {
     "knex": "^3.3.0"
