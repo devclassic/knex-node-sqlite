@@ -30,15 +30,15 @@ const db = knex({ client: NodeSQLite, connection: ':memory:' })
 
 ## connection 配置项
 
-| 配置项 | 说明 |
-| --- | --- |
-| `filename` | 数据库文件，默认 `:memory:`；也可直接传字符串 |
-| `readOnly` | 只读打开 |
-| `timeout` | 忙等待超时（ms） |
-| `enableForeignKeyConstraints` | 外键约束，默认 `true` |
-| `readBigInts` | 以 BigInt 读取大整数，默认 `false` |
-| `plainRows` | `false` 时返回原生行对象（默认转成普通对象） |
-| `options` | 透传给 `DatabaseSync` 的其他选项 |
+| 配置项                        | 说明                                          |
+| ----------------------------- | --------------------------------------------- |
+| `filename`                    | 数据库文件，默认 `:memory:`；也可直接传字符串 |
+| `readOnly`                    | 只读打开                                      |
+| `timeout`                     | 忙等待超时（ms）                              |
+| `enableForeignKeyConstraints` | 外键约束，默认 `true`                         |
+| `readBigInts`                 | 以 BigInt 读取大整数，默认 `false`            |
+| `plainRows`                   | `false` 时返回原生行对象（默认转成普通对象）  |
+| `options`                     | 透传给 `DatabaseSync` 的其他选项              |
 
 ## 说明
 

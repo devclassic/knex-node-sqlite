@@ -54,10 +54,19 @@ describe('CRUD', () => {
   it('批量 insert 只返回最后一个 id（sqlite 只暴露 lastInsertRowid）', () =>
     withUsers(async db => {
       assert.deepEqual(
-        await db('users').insert([{ name: 'a', age: 1 }, { name: 'b', age: 2 }]),
-        [2]
+        await db('users').insert([
+          { name: 'a', age: 1 },
+          { name: 'b', age: 2 },
+        ]),
+        [2],
       )
-      assert.equal(await db('users').count('* as n').first().then(r => r.n), 2)
+      assert.equal(
+        await db('users')
+          .count('* as n')
+          .first()
+          .then(r => r.n),
+        2,
+      )
     }))
 
   it('select 返回普通对象数组', () =>
@@ -71,7 +80,11 @@ describe('CRUD', () => {
 
   it('first / pluck / where / orderBy / limit / offset', () =>
     withUsers(async db => {
-      await db('users').insert([{ name: 'a', age: 3 }, { name: 'b', age: 1 }, { name: 'c', age: 2 }])
+      await db('users').insert([
+        { name: 'a', age: 3 },
+        { name: 'b', age: 1 },
+        { name: 'c', age: 2 },
+      ])
       assert.deepEqual(await db('users').where('name', 'b').first(), { id: 2, name: 'b', age: 1 })
       assert.deepEqual(await db('users').orderBy('age').pluck('name'), ['b', 'c', 'a'])
       assert.deepEqual(await db('users').orderBy('id').limit(1).offset(1).pluck('name'), ['b'])
@@ -79,10 +92,19 @@ describe('CRUD', () => {
 
   it('update / del 返回改动行数', () =>
     withUsers(async db => {
-      await db('users').insert([{ name: 'a', age: 1 }, { name: 'b', age: 1 }])
+      await db('users').insert([
+        { name: 'a', age: 1 },
+        { name: 'b', age: 1 },
+      ])
       assert.equal(await db('users').where('age', 1).update({ age: 9 }), 2)
       assert.equal(await db('users').where('age', 9).del(), 2)
-      assert.equal(await db('users').count('* as n').first().then(r => r.n), 0)
+      assert.equal(
+        await db('users')
+          .count('* as n')
+          .first()
+          .then(r => r.n),
+        0,
+      )
     }))
 
   it('increment / decrement', () =>
@@ -96,12 +118,24 @@ describe('CRUD', () => {
 
   it('聚合 / groupBy / having / distinct', () =>
     withUsers(async db => {
-      await db('users').insert([{ name: 'a', age: 1 }, { name: 'a', age: 2 }, { name: 'b', age: 3 }])
-      const agg = await db('users').select('name').count('* as n').sum('age as total').groupBy('name').orderBy('name')
-      assert.deepEqual(agg, [{ name: 'a', n: 2, total: 3 }, { name: 'b', n: 1, total: 3 }])
+      await db('users').insert([
+        { name: 'a', age: 1 },
+        { name: 'a', age: 2 },
+        { name: 'b', age: 3 },
+      ])
+      const agg = await db('users')
+        .select('name')
+        .count('* as n')
+        .sum('age as total')
+        .groupBy('name')
+        .orderBy('name')
+      assert.deepEqual(agg, [
+        { name: 'a', n: 2, total: 3 },
+        { name: 'b', n: 1, total: 3 },
+      ])
       assert.deepEqual(
         await db('users').select('name').groupBy('name').having('name', '=', 'b').pluck('name'),
-        ['b']
+        ['b'],
       )
       assert.deepEqual(await db('users').distinct('name').orderBy('name').pluck('name'), ['a', 'b'])
     }))
@@ -113,25 +147,47 @@ describe('CRUD', () => {
         t.integer('user_id')
         t.string('title')
       })
-      await db('users').insert([{ name: 'a', age: 1 }, { name: 'b', age: 2 }, { name: 'c', age: null }])
-      await db('posts').insert([{ user_id: 1, title: 'x' }, { user_id: 2, title: 'y' }])
+      await db('users').insert([
+        { name: 'a', age: 1 },
+        { name: 'b', age: 2 },
+        { name: 'c', age: null },
+      ])
+      await db('posts').insert([
+        { user_id: 1, title: 'x' },
+        { user_id: 2, title: 'y' },
+      ])
 
       const joined = await db('posts')
         .join('users', 'users.id', 'posts.user_id')
         .select('posts.title', 'users.name')
         .orderBy('posts.id')
-      assert.deepEqual(joined, [{ title: 'x', name: 'a' }, { title: 'y', name: 'b' }])
+      assert.deepEqual(joined, [
+        { title: 'x', name: 'a' },
+        { title: 'y', name: 'b' },
+      ])
 
-      assert.deepEqual(await db('users').whereIn('name', ['a', 'c']).orderBy('id').pluck('name'), ['a', 'c'])
+      assert.deepEqual(await db('users').whereIn('name', ['a', 'c']).orderBy('id').pluck('name'), [
+        'a',
+        'c',
+      ])
       assert.deepEqual(await db('users').whereNull('age').pluck('name'), ['c'])
       assert.deepEqual(await db('users').whereBetween('age', [1, 1]).pluck('name'), ['a'])
     }))
 
   it('truncate', () =>
     withUsers(async db => {
-      await db('users').insert([{ name: 'a', age: 1 }, { name: 'b', age: 2 }])
+      await db('users').insert([
+        { name: 'a', age: 1 },
+        { name: 'b', age: 2 },
+      ])
       await db('users').truncate()
-      assert.equal(await db('users').count('* as n').first().then(r => r.n), 0)
+      assert.equal(
+        await db('users')
+          .count('* as n')
+          .first()
+          .then(r => r.n),
+        0,
+      )
     }))
 })
 
@@ -182,7 +238,10 @@ describe('绑定值转换', () => {
 
   it('null 与 0 可区分', () =>
     withUsers(async db => {
-      await db('users').insert([{ name: 'a', age: null }, { name: 'b', age: 0 }])
+      await db('users').insert([
+        { name: 'a', age: null },
+        { name: 'b', age: 0 },
+      ])
       assert.deepEqual(await db('users').orderBy('id').pluck('age'), [null, 0])
     }))
 
@@ -255,7 +314,7 @@ describe('raw', () => {
     withDb(async db => {
       await assert.rejects(
         () => db.raw('select 1; select ?', [1]),
-        /Multiple SQL statements cannot be used with bindings/
+        /Multiple SQL statements cannot be used with bindings/,
       )
     }))
 
@@ -266,7 +325,10 @@ describe('raw', () => {
 
   it('whereRaw 绑定值', () =>
     withUsers(async db => {
-      await db('users').insert([{ name: 'a', age: 1 }, { name: 'b', age: 2 }])
+      await db('users').insert([
+        { name: 'a', age: 1 },
+        { name: 'b', age: 2 },
+      ])
       assert.deepEqual(await db('users').whereRaw('age > ?', [1]).pluck('name'), ['b'])
     }))
 })
@@ -277,7 +339,13 @@ describe('事务', () => {
       await db.transaction(async trx => {
         await trx('users').insert({ name: 'a', age: 1 })
       })
-      assert.equal(await db('users').count('* as n').first().then(r => r.n), 1)
+      assert.equal(
+        await db('users')
+          .count('* as n')
+          .first()
+          .then(r => r.n),
+        1,
+      )
     }))
 
   it('rollback 回滚已写入的数据', () =>
@@ -288,9 +356,15 @@ describe('事务', () => {
             await trx('users').insert({ name: 'a', age: 1 })
             throw new Error('boom')
           }),
-        /boom/
+        /boom/,
       )
-      assert.equal(await db('users').count('* as n').first().then(r => r.n), 0)
+      assert.equal(
+        await db('users')
+          .count('* as n')
+          .first()
+          .then(r => r.n),
+        0,
+      )
     }))
 
   it('嵌套事务（savepoint）', () =>
@@ -301,7 +375,7 @@ describe('事务', () => {
           trx.transaction(async inner => {
             await inner('users').insert({ name: 'inner', age: 2 })
             throw new Error('inner boom')
-          })
+          }),
         )
         await trx('users').insert({ name: 'after', age: 3 })
       })
@@ -313,9 +387,15 @@ describe('事务', () => {
       await db.batchInsert(
         'users',
         Array.from({ length: 250 }, (_, i) => ({ name: `u${i}`, age: i })),
-        100
+        100,
       )
-      assert.equal(await db('users').count('* as n').first().then(r => r.n), 250)
+      assert.equal(
+        await db('users')
+          .count('* as n')
+          .first()
+          .then(r => r.n),
+        250,
+      )
     }))
 })
 
@@ -400,9 +480,12 @@ describe('连接', () => {
     withUsers(async db => {
       await db('users').insert(Array.from({ length: 20 }, (_, i) => ({ name: `u${i}`, age: i })))
       const results = await Promise.all(
-        Array.from({ length: 20 }, (_, i) => db('users').where('age', i).first())
+        Array.from({ length: 20 }, (_, i) => db('users').where('age', i).first()),
       )
-      assert.deepEqual(results.map(r => r.name), Array.from({ length: 20 }, (_, i) => `u${i}`))
+      assert.deepEqual(
+        results.map(r => r.name),
+        Array.from({ length: 20 }, (_, i) => `u${i}`),
+      )
     }))
 
   it('并发事务正确串行化', () =>
@@ -415,9 +498,15 @@ describe('连接', () => {
         Array.from({ length: 5 }, (_, i) =>
           db.transaction(async trx => {
             await trx('t').insert({ v: i })
-          })
-        )
+          }),
+        ),
       )
-      assert.equal(await db('t').count('* as n').first().then(r => r.n), 5)
+      assert.equal(
+        await db('t')
+          .count('* as n')
+          .first()
+          .then(r => r.n),
+        5,
+      )
     }))
 })

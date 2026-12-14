@@ -23,12 +23,14 @@
   "type": "module",
   "scripts": {
     "start": "node example.js",
+    "format": "prettier -w .",
     "test": "node --test"
   },
   "peerDependencies": {
     "knex": ">=3.0.0"
   },
   "devDependencies": {
-    "knex": "^3.3.0"
+    "knex": "^3.3.0",
+    "prettier": "^3.10.2"
   }
 }
