@@ -1,8 +1,9 @@
 # knex-node-sqlite
 
-[Knex](https://knexjs.org) 的 SQLite 驱动（dialect），直接跑在 Node.js 内置的
-[`node:sqlite`](https://nodejs.org/api/sqlite.html) 上 —— 不需要 `sqlite3`、`better-sqlite3`
-等任何原生依赖，装完即用。
+[Knex](https://knexjs.org) 的 SQLite 驱动（dialect），直接跑在 [`node:sqlite`](https://nodejs.org/api/sqlite.html)
+上 —— 不需要 `sqlite3`、`better-sqlite3` 等任何原生依赖，装完即用。
+
+同时支持 **Node、Deno、Bun** 三个运行时：它们都内置了兼容 Node 的 `node:sqlite` 模块，本驱动直接复用该模块，因此同一份代码可以在三者间无缝切换。
 
 ## 安装
 
@@ -10,7 +11,16 @@
 npm i knex knex-node-sqlite
 ```
 
-要求 Node.js >= 22.5。
+## 运行时支持
+
+| 运行时      | 最低版本 | 说明                                                            |
+| ----------- | -------- | --------------------------------------------------------------- |
+| **Node.js** | >= 22.5  | 22.5 ~ 22.12 需加 `--experimental-sqlite`；22.13+ 开箱即用      |
+| **Deno**    | >= 2.2   | 自 v2.2 起内置 `node:sqlite`；读写数据库文件需授予 `-R -W` 权限 |
+| **Bun**     | >= 1.4   | 内置了 `node:sqlite` 实现，无需额外安装依赖                     |
+
+> 不同运行时对 `node:sqlite` 的实现细节可能略有差异（例如 `readBigInts`、部分 `DatabaseSync` 选项），
+> 请以各自运行时的文档为准。
 
 ## 使用
 
@@ -49,7 +59,7 @@ const db = knex({ client: NodeSQLite, connection: ':memory:' })
 ## 测试
 
 ```bash
-npm test   # node:test，无额外依赖
+npm test
 ```
 
 覆盖 CRUD、聚合/join、绑定值转换（boolean/Date/Buffer/null/BigInt）、`returning`、
