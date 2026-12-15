@@ -72,7 +72,6 @@ class NodeSQLite extends SQLite3 {
     super(normalizeConfig(config))
   }
 
-  // node:sqlite 是内置模块，不需要安装任何原生依赖
   _driver() {
     return { DatabaseSync }
   }
